@@ -1,0 +1,355 @@
+<title>Quizz Arena</title>
+<meta name="claude:search" content="Jeu de quiz mobile en français : géographie (formes de pays, drapeaux, capitales), marques à deviner avec des indices, et programmation (Python, Java, C, Bash). Entraînement par type ou mode infini mélangé.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Une colonne format téléphone ; une couleur par catégorie */
+:root{--bg:#eef0f8;--card:#fff;--ink:#171a33;--soft:#5b607e;--line:#d6d9ea;--geo:#08766c;--brand:#b8286a;--code:#8f5300;--lang:#4a3fb5;--ok:#17743a;--ko:#bd2c2c;--codebg:#171a33;--codeink:#eef0ff;--on:#fff;
+--display:'Bricolage Grotesque',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10122a;--card:#1b1e3d;--ink:#eef0ff;--soft:#a3a8cc;--line:#30345c;--geo:#4fd1c0;--brand:#ff7ab4;--code:#ffbd59;--lang:#a9a2ff;--ok:#5fd98a;--ko:#ff7b7b;--codebg:#090a1a;--on:#10122a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10122a;--card:#1b1e3d;--ink:#eef0ff;--soft:#a3a8cc;--line:#30345c;--geo:#4fd1c0;--brand:#ff7ab4;--code:#ffbd59;--lang:#a9a2ff;--ok:#5fd98a;--ko:#ff7b7b;--codebg:#090a1a;--on:#10122a;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:500 16px/1.45 var(--display);-webkit-tap-highlight-color:transparent;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:460px;margin:0 auto;padding-block:20px 32px;display:flex;flex-direction:column;gap:12px}
+h1{font-size:44px;line-height:1;font-weight:800;margin:12px 0 0;letter-spacing:-.02em}
+h2{font-size:28px;font-weight:800;margin:0;color:var(--c)}
+p{margin:0}.soft{color:var(--soft)}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.tile,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:18px;background:var(--card);padding:16px 18px;box-shadow:0 3px 0 var(--line)}
+.tile{background:var(--c);color:var(--on);min-height:124px;align-items:flex-end;border-radius:24px;box-shadow:none}
+.tile b{font-size:28px;font-weight:800;display:block;line-height:1.1}
+.row b{font-size:18px;display:block}.row small,.tile small{display:block;font-size:14px}.row small{color:var(--soft)}
+.row .best{font:600 13px var(--mono);color:var(--c);white-space:nowrap}
+.inf{background:var(--c);color:var(--on)}.inf small,.inf .best{color:var(--on)}
+.back{align-self:flex-start;background:none;border:0;padding:8px 0;color:var(--soft)}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 13px var(--mono)}
+.tag{color:var(--c);font:600 13px var(--mono)}
+.q{font-size:21px;font-weight:800;text-wrap:balance}
+.stage{background:var(--card);border-radius:22px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0}
+.stage svg{width:min(100%,220px);height:auto;fill:var(--c)}
+.flag{width:min(100%,250px);border:1px solid var(--line);aspect-ratio:4/3}
+.big{font-size:34px;font-weight:800;text-align:center;overflow-wrap:anywhere}
+pre{align-self:stretch;margin:0;background:var(--codebg);color:var(--codeink);border-radius:12px;padding:14px;font:400 13.5px/1.6 var(--mono);overflow-x:auto;tab-size:4}
+ol{margin:0;padding-left:22px;align-self:stretch;display:flex;flex-direction:column;gap:10px;font-size:18px}
+.hint{background:none;border:2px dashed var(--c);color:var(--c);border-radius:12px;padding:8px 14px}
+.opts{display:grid;gap:10px}
+.opt{border:2px solid var(--line);border-radius:14px;background:var(--card);padding:13px 16px;text-align:left;min-height:52px;white-space:pre-line;overflow-wrap:anywhere}
+.mono .opt{font:400 14px var(--mono)}
+.opt:disabled{cursor:default;opacity:.55}
+.opt.good,.opt.bad{opacity:1;border-color:var(--ok);color:var(--ok);font-weight:800}
+.opt.bad{border-color:var(--ko);color:var(--ko)}
+.field{display:flex;flex-direction:column;gap:10px}
+.field input{font:500 17px var(--display);color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;width:100%;min-width:0}
+.mono .field input{font:400 16px var(--mono)}
+.field input:focus{outline:3px solid var(--c);outline-offset:1px}
+.field input.good{border-color:var(--ok)}.field input.bad{border-color:var(--ko)}
+.send{border:0;border-radius:14px;background:var(--c);color:var(--on);padding:14px;font-weight:800}
+.answer{white-space:pre-wrap;overflow-wrap:anywhere;font-weight:800}
+.row[aria-pressed="true"]{outline:3px solid var(--ink)}
+.logo{width:min(100%,240px);height:170px;object-fit:contain;background:#fff;border-radius:12px;padding:10px}
+.item{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:8px 12px}
+.item img,.item .vide{width:52px;height:52px;object-fit:contain;background:#fff;border-radius:8px;flex:none}
+.item .vide{background:var(--bg)}.item b{flex:1;min-width:0;overflow-wrap:anywhere}
+.pick{cursor:pointer;border:2px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;position:relative}
+.pick.large{text-align:center;background:var(--ink);color:var(--bg);border:0;padding:15px;font-size:17px;font-weight:800;border-radius:14px}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.pick:focus-within{outline:3px solid var(--ink);outline-offset:2px}
+.item button{background:none;border:0;color:var(--ko);padding:8px;font-size:18px}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.levels button{border:2px solid var(--c);background:none;color:var(--c);border-radius:12px;padding:10px 2px;font-size:14px;min-width:0}
+.levels button[aria-pressed="true"]{background:var(--c);color:var(--on);font-weight:800}
+.fb{display:flex;flex-direction:column;gap:10px}
+.next{border:0;border-radius:16px;background:var(--ink);color:var(--bg);padding:16px;font-weight:800;font-size:18px}
+</style>
+<main id="app"></main>
+<script>
+const COUNTRIES=__COUNTRIES__, BRANDS=__BRANDS__, CODE=__CODE__, LANGS=__LANGS__;
+const CATS={
+ geo:{name:'Géographie',desc:'Formes, drapeaux, capitales',color:'--geo',types:{shape:'Pays selon la forme',flag:'Pays selon le drapeau',capital:'Pays selon la capitale'}},
+ brand:{name:'Marques',desc:'Devine avec des indices',color:'--brand',types:{tech:'Marques tech',auto:'Marques de voitures',mode:'Marques de mode',autres:'Autres marques'}},
+ code:{name:'Programmation',desc:'Problèmes, bugs, syntaxe',color:'--code',types:{python:'Python',java:'Java',c:'C',bash:'Bash'}},
+ lang:{name:'Langues',desc:'Vocabulaire et grammaire, 3 niveaux',color:'--lang',types:{anglais:'Anglais',italien:'Italien',espagnol:'Espagnol',allemand:'Allemand'}}
+};
+const LEVELS={deb:'Débutant',int:'Intermédiaire',exp:'Expert'};
+const app=document.getElementById('app');
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const button=(cls,text,fn)=>{const b=el('button',cls,text);b.type='button';b.onclick=fn;return b};
+let records={};try{records=JSON.parse(localStorage.getItem('qa-records'))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('qa-records',JSON.stringify(records))}catch(e){}};
+let settings={input:'qcm',images:'avec',level:'deb'};try{Object.assign(settings,JSON.parse(localStorage.getItem('qa-settings')))}catch(e){}
+const recordKey=(cat,mode)=>cat+':'+mode+(cat==='lang'?':'+settings.level:'')+(settings.input==='texte'?':texte':'');
+
+// ---------- Correction des réponses écrites
+const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,'et').replace(/[^a-z0-9]/g,'');
+const ALIASES={'Royaume-Uni':['UK','Grande-Bretagne'],'États-Unis':['USA','US','Etats-Unis d’Amérique'],'Pays-Bas':['Hollande'],'Tchéquie':['République tchèque'],'RD Congo':['RDC','République démocratique du Congo'],'Émirats arabes unis':['EAU','Émirats'],'Biélorussie':['Bélarus'],'Papouasie-Nouvelle-Guinée':['Papouasie'],
+'Mercedes-Benz':['Mercedes'],'Volkswagen':['VW'],'Louis Vuitton':['Vuitton','LV'],'Yves Saint Laurent':['YSL','Saint Laurent'],'Dior':['Christian Dior'],'H&M':['HM','H et M','H and M'],'McDonald’s':['McDo','McDonald'],'Coca-Cola':['Coca','Coke'],'Levi’s':['Levi','Levi Strauss'],'Ralph Lauren':['Polo Ralph Lauren'],'Red Bull':['Redbull'],'Disney':['Walt Disney'],'Nvidia':['N vidia']};
+function distance(a,b){
+  let row=[...Array(b.length+1).keys()];
+  for(let i=1;i<=a.length;i++){let diag=row[0];row[0]=i;for(let j=1;j<=b.length;j++){const up=row[j];row[j]=Math.min(up+1,row[j-1]+1,diag+(a[i-1]!==b[j-1]));diag=up}}
+  return row[b.length];
+}
+// Noms : accents, majuscules et tirets ignorés ; une petite faute tolérée sur les mots longs
+function matchName(typed,name,allNames){
+  const t=plain(typed),good=[name,...(ALIASES[name]||[])].map(plain);
+  if(good.includes(t))return true;
+  if(allNames.some(n=>n!==name&&plain(n)===t))return false;
+  return good.some(g=>g.length>=5&&distance(t,g)<=(g.length>=10?2:1));
+}
+// Code : la casse compte ; les espaces sans effet sont ignorés
+function normCode(s,m){
+  s=s.replace(/[“”«»]/g,'"').replace(/[‘’]/g,"'").replace(/\s+/g,' ').trim();
+  if(m==='out')return s.replace(/, /g,',');
+  if(s.length>1)s=s.replace(/ ?;$/,'');
+  if(m==='sh')return s.replace(/ ;/g,';').replace(/; /g,';');
+  return s.replace(/ (?=\W)|(?<=\W) /g,'');
+}
+function matchCode(typed,item){
+  if(item.m==='word'){const w=s=>s.trim()===';'?';':plain(s);return w(typed)!==''&&item.a.some(a=>w(a)===w(typed))}
+  return item.a.some(a=>normCode(a,item.m)===normCode(typed,item.m));
+}
+// ---------- Images importées par le joueur, gardées sur l'appareil (IndexedDB)
+const IMAGES={};let db=null;
+const dbReady=new Promise(done=>{try{
+  const open=indexedDB.open('qa-images',1);
+  open.onupgradeneeded=()=>open.result.createObjectStore('img');
+  open.onerror=()=>done();
+  open.onsuccess=()=>{db=open.result;
+    const cur=db.transaction('img').objectStore('img').openCursor();
+    cur.onsuccess=()=>{const c=cur.result;if(c){IMAGES[c.key]=c.value;c.continue()}else done()};
+    cur.onerror=()=>done()};
+}catch(e){done()}});
+// Renvoie false si l'image ne pourra pas être conservée après fermeture
+function storeImage(name,data){
+  if(data)IMAGES[name]=data;else delete IMAGES[name];
+  return new Promise(done=>{try{
+    const tx=db.transaction('img','readwrite'),st=tx.objectStore('img');
+    data?st.put(data,name):st.delete(name);
+    tx.oncomplete=()=>done(true);tx.onerror=tx.onabort=()=>done(false);
+  }catch(e){done(false)}});
+}
+// Réduit l'image à 480 px maximum, sur fond blanc
+function shrink(file){
+  return new Promise((done,fail)=>{
+    const url=URL.createObjectURL(file),img=new Image();
+    img.onload=()=>{const w=img.naturalWidth||480,h=img.naturalHeight||480,k=Math.min(1,480/Math.max(w,h)),c=el('canvas');
+      c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));
+      const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(url);done(c.toDataURL('image/png'))};
+    img.onerror=()=>{URL.revokeObjectURL(url);fail()};
+    img.src=url;
+  });
+}
+function brandFromFile(fileName){
+  const t=plain(fileName.replace(/\.[^.]+$/,''));
+  return Object.values(BRANDS).flat().map(b=>b.n).find(n=>[n,...(ALIASES[n]||[])].some(a=>plain(a)===t));
+}
+function picker(text,cls,multiple,onFiles){
+  const label=el('label',cls,text),input=el('input');
+  input.type='file';input.accept='image/*';input.multiple=multiple;
+  input.onchange=()=>{if(input.files.length)onFiles([...input.files])};
+  label.append(input);return label;
+}
+async function importFiles(files,forced){
+  let added=0,kept=true;const unknown=[],broken=[];
+  for(const file of files){
+    const name=forced||brandFromFile(file.name);
+    if(!name){unknown.push(file.name);continue}
+    try{const ok=await storeImage(name,await shrink(file));kept=kept&&ok;added++}catch(e){broken.push(file.name)}
+  }
+  let msg=`${added} image${added>1?'s':''} importée${added>1?'s':''}.`;
+  if(unknown.length)msg+=' Nom non reconnu : '+unknown.join(', ')+'.';
+  if(broken.length)msg+=' Fichier illisible : '+broken.join(', ')+'.';
+  if(!kept)msg+=' Attention : ce navigateur ne les conservera pas après la fermeture.';
+  return msg;
+}
+function openImages(message,keepScroll){
+  const y=scrollY;app.style.setProperty('--c','var(--brand)');
+  const total=Object.values(BRANDS).flat();
+  const status=el('p','answer',message||`${total.filter(b=>IMAGES[b.n]).length} image(s) sur ${total.length} marques.`);status.setAttribute('role','status');
+  const nodes=[button('back','← Paramètres',openSettings),el('h2',null,'Mes images'),status,
+    picker('Importer plusieurs images','pick large',true,async files=>openImages(await importFiles(files))),
+    el('p','soft','Pour l’import groupé, nomme chaque fichier comme la marque (par exemple apple.png ou louis-vuitton.jpg). Sinon, ajoute-les une par une ci-dessous.')];
+  for(const [type,list] of Object.entries(BRANDS)){
+    nodes.push(el('h2',null,CATS.brand.types[type]));
+    for(const {n} of list){
+      const row=el('div','item');let thumb;
+      if(IMAGES[n]){thumb=el('img');thumb.src=IMAGES[n];thumb.alt=''}else thumb=el('span','vide');
+      row.append(thumb,el('b',null,n),picker(IMAGES[n]?'Changer':'Ajouter','pick',false,async files=>openImages(await importFiles(files,n),true)));
+      if(IMAGES[n]){const del=button('',"✕",async()=>{await storeImage(n,null);openImages(`Image de ${n} retirée.`,true)});del.setAttribute('aria-label','Retirer l’image de '+n);row.append(del)}
+      nodes.push(row);
+    }
+  }
+  show(...nodes);if(keepScroll)scrollTo(0,y);
+}
+function setSetting(key,value){settings[key]=value;try{localStorage.setItem('qa-settings',JSON.stringify(settings))}catch(e){}openSettings()}
+// Langues : majuscules et ponctuation finale ignorées ; accents tolérés seulement sans ambiguïté
+const lower=s=>s.normalize('NFC').toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?¿¡,]/g,'').replace(/\s+/g,' ').trim();
+const noAccent=s=>lower(s).replace(/ß/g,'ss').replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const bare=s=>s.replace(/ae/g,'a').replace(/oe/g,'o').replace(/ue/g,'u');
+const ARTICLE={anglais:/^(to|the|a|an) /,italien:/^(il |lo |la |i |gli |le |l')/,espagnol:/^(el|la|los|las) /,allemand:/^(der|die|das) /};
+function matchLang(typed,item,lang){
+  const t=lower(typed);if(!t)return false;
+  // vocabulaire : article facultatif, mais un mauvais article reste faux
+  const forms=item.a.flatMap(a=>item.g?[a]:[a,lower(a).replace(ARTICLE[lang],'')]);
+  if(forms.some(f=>lower(f)===t))return true;
+  if(item.d.some(d=>lower(d)===t))return false;
+  const same=(x,y)=>noAccent(x)===noAccent(y)||bare(noAccent(x))===bare(noAccent(y));
+  if(item.g&&item.d.some(d=>same(d,item.a[0])))return false;
+  return forms.some(f=>same(f,t))?'accent':false;
+}
+function openSettings(){
+  app.style.setProperty('--c','var(--ink)');
+  const choice=(value,title,sub,key='input')=>{const on=settings[key]===value,b=card('row',title,sub,on?'✓ Activé':'',()=>setSetting(key,value));b.setAttribute('aria-pressed',on);return b};
+  show(button('back','← Accueil',home),el('h2',null,'Paramètres'),el('p','soft','Comment veux-tu répondre ?'),
+    choice('qcm','QCM','Choisir parmi 4 propositions'),
+    choice('texte','Réponse écrite','Taper la réponse au clavier'),
+    el('p','soft','Les records sont comptés séparément pour chaque façon de répondre.'),
+    el('p','soft','Quand une marque a une image, afficher :'),
+    choice('avec','Image et indice','Le premier indice est visible','images'),
+    choice('seule','Image seule','Les indices sont à la demande','images'),
+    card('row','Mes images de marques','Importer depuis le téléphone',null,()=>openImages()));
+}
+const paint=cat=>app.style.setProperty('--c',`var(${CATS[cat].color})`);
+function show(...nodes){app.replaceChildren(...nodes);scrollTo(0,0)}
+
+function card(cls,title,sub,side,fn){
+  const b=button(cls,null,fn),d=el('span');d.append(el('b',null,title),el('small',null,sub));b.append(d);
+  if(side)b.append(el('span','best',side));return b;
+}
+function home(){
+  const tiles=Object.entries(CATS).map(([k,c])=>{const t=card('tile',c.name,c.desc,null,()=>menu(k));t.style.setProperty('--c',`var(${c.color})`);return t});
+  show(el('h1',null,'Quizz Arena'),el('p','soft','Choisis une catégorie.'),...tiles,
+    card('row','⚙ Paramètres','Réponses : '+(settings.input==='qcm'?'QCM':'écrites'),null,openSettings));
+}
+function menu(cat){
+  paint(cat);const c=CATS[cat];
+  const best=k=>records[recordKey(cat,k)]?'Record '+records[recordKey(cat,k)]:'';
+  const levels=[];
+  if(cat==='lang'){const row=el('div','levels');row.setAttribute('role','group');row.setAttribute('aria-label','Niveau');
+    for(const [k,n] of Object.entries(LEVELS)){const b=button('',n,()=>{settings.level=k;try{localStorage.setItem('qa-settings',JSON.stringify(settings))}catch(e){}menu(cat)});b.setAttribute('aria-pressed',settings.level===k);row.append(b)}
+    levels.push(row)}
+  show(button('back','← Accueil',home),el('h2',null,c.name),...levels,
+    card('row inf','∞ Mode infini','Tous les types, mélangés en boucle',best('inf'),()=>play(cat,'inf')),
+    el('p','soft','Ou entraîne-toi sur un seul type :'),
+    ...Object.entries(c.types).map(([k,n])=>card('row',n,pool(cat,k).length+' questions en boucle',best(k),()=>play(cat,k))));
+}
+function pool(cat,type){
+  if(cat==='lang')return LANGS[type][settings.level];
+  if(cat==='brand')return BRANDS[type];
+  if(cat==='code')return CODE[type];
+  if(type==='shape')return COUNTRIES.filter(c=>c.s);
+  if(type==='capital')return COUNTRIES.filter(c=>c.n!==c.k);
+  return COUNTRIES;
+}
+// Drapeaux trop proches : jamais proposés ensemble
+const TWINS=[['TD','RO'],['ID','MC'],['NE','IN'],['CI','IE'],['AU','NZ'],['NL','LU']];
+function countryOptions(a){
+  const twin=x=>TWINS.some(p=>p.includes(a.c)&&p.includes(x.c));
+  const others=COUNTRIES.filter(x=>x!==a&&!twin(x));
+  const near=shuffle(others.filter(x=>x.r===a.r)),far=shuffle(others.filter(x=>x.r!==a.r));
+  return shuffle([a,...near.concat(far).slice(0,3)]).map(x=>x.n);
+}
+
+function play(cat,mode){
+  paint(cat);
+  const S={points:0,streak:0,good:0,total:0},decks={},last={};let bag=[],prevType;
+  const types=Object.keys(CATS[cat].types);
+  function nextType(){
+    if(mode!=='inf')return mode;
+    if(!bag.length){bag=shuffle(types);if(bag[bag.length-1]===prevType)bag.unshift(bag.pop())}
+    return prevType=bag.pop();
+  }
+  function draw(type){
+    if(!decks[type]?.length){decks[type]=shuffle(pool(cat,type));const d=decks[type];if(d[d.length-1]===last[type])d.unshift(d.pop())}
+    return last[type]=decks[type].pop();
+  }
+  function ask(){
+    const type=nextType(),item=draw(type);
+    let worth=1,answer,options,title;
+    const stage=el('div','stage');
+    if(cat==='geo'){
+      answer=item.n;options=countryOptions(item);
+      if(type==='shape'){title='Quel pays a cette forme ?';
+        const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');
+        svg.setAttribute('viewBox','0 0 300 300');svg.setAttribute('role','img');svg.setAttribute('aria-label','Forme du pays à deviner');path.setAttribute('d',item.s);svg.append(path);stage.append(svg)}
+      else if(type==='flag'){title='À quel pays est ce drapeau ?';const img=el('img','flag');img.alt='Drapeau à deviner';img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(item.f);stage.append(img)}
+      else{title='De quel pays est-ce la capitale ?';stage.append(el('div','big',item.k))}
+    }else if(cat==='brand'){
+      answer=item.n;worth=3;title='Quelle marque est-ce ?';
+      options=shuffle([item.n,...shuffle(BRANDS[type].filter(b=>b!==item)).slice(0,3).map(b=>b.n)]);
+      const list=el('ol');let shown=0;
+      const more=button('hint','Voir un indice (−1 point)',()=>{reveal();worth=Math.max(1,worth-1)});
+      const reveal=()=>{list.append(el('li',null,item.h[shown++]));more.textContent='Indice suivant (−1 point)';more.hidden=shown>=item.h.length};
+      const image=IMAGES[item.n];
+      if(image){const img=el('img','logo');img.src=image;img.alt='Image de la marque à deviner';stage.append(img)}
+      if(!image||settings.images!=='seule')reveal();
+      stage.append(list,more);
+    }else if(cat==='lang'){
+      answer=item.a[0];options=shuffle([answer,...shuffle(item.d.filter(d=>d!==answer)).slice(0,3)]);
+      title=item.g?'Complète la phrase':`Comment dit-on en ${CATS.lang.types[type].toLowerCase()} ?`;
+      stage.append(el('span','tag',item.t),el('div',item.g?'q':'big',item.q));
+    }else{
+      answer=item.o[0];options=shuffle(item.o);title=item.q;
+      stage.append(el('span','tag',item.t),el('pre',null,item.code));
+    }
+    const hud=el('div','hud'),score=el('span'),quit=button('back','← Quitter',end);
+    const refresh=()=>score.textContent=`${S.points} pts · série ${S.streak}`;refresh();hud.append(quit,score);
+    const written=settings.input==='texte';
+    if(written&&cat==='code')title=item.iq||title;
+    const box=el('div',(written?'field-wrap':'opts')+(cat==='code'?' mono':'')),fb=el('div','fb');fb.setAttribute('aria-live','polite');
+    let controls=[];
+    const shownAnswer=written&&cat==='code'?item.a[0]:answer;
+    function settle(ok){
+      S.total++;const before=S.streak;
+      const hint=stage.querySelector('.hint');if(hint)hint.hidden=true;
+      controls.forEach(c=>c.disabled=true);
+      function win(){S.good++;S.streak++;S.points+=worth;const k=recordKey(cat,mode);if(S.streak>(records[k]||0)){records[k]=S.streak;save()}}
+      if(ok)win();else S.streak=0;
+      refresh();
+      const msg=el('p',null,ok?`Bien joué ! +${worth} point${worth>1?'s':''}.`:'Raté.');
+      fb.append(msg);
+      if(written&&!ok)fb.append(el('p','answer','Réponse : '+shownAnswer));
+      let extra='';
+      if(cat==='code')extra=item.e;
+      if(cat==='lang'&&(written||!item.g)&&item.a.length>1)extra='Aussi accepté : '+item.a.slice(1).join(', ')+'.';
+      if(ok==='accent')extra='Attention à l’orthographe exacte : '+item.a.join(' / ');
+      if(cat==='geo'&&type!=='capital')extra=`${item.n}, capitale : ${item.k}.`;
+      if(extra)fb.append(el('p',null,extra));
+      const next=button('next','Question suivante',ask);
+      // Plusieurs formulations sont possibles : le joueur peut corriger l'arbitrage
+      if(written&&!ok&&(cat==='code'||cat==='lang')){const mine=button('hint','Ma réponse était juste',()=>{S.streak=before;win();refresh();mine.hidden=true;msg.textContent='Comptée comme juste.'});fb.append(mine)}
+      fb.append(next);next.focus({preventScroll:true});next.scrollIntoView({block:'nearest',behavior:'smooth'});
+    }
+    if(written){
+      const form=el('form','field'),input=el('input'),send=el('button','send','Valider'),skip=button('back','Je ne sais pas',()=>{input.classList.add('bad');settle(false)});
+      input.id='reponse';input.autocomplete='off';input.spellcheck=false;input.setAttribute('autocapitalize','off');input.setAttribute('autocorrect','off');input.setAttribute('enterkeyhint','done');
+      input.setAttribute('aria-label','Ta réponse');
+      input.placeholder=cat==='lang'?(item.g?'Le mot manquant':'Ta traduction'):cat==='geo'?'Nom du pays':cat==='brand'?'Nom de la marque':item.m==='out'?'Sortie (lignes séparées par un espace)':'Ta réponse';
+      send.type='submit';controls=[input,send,skip];
+      form.onsubmit=e=>{e.preventDefault();if(input.disabled||!input.value.trim())return;
+        const ok=cat==='lang'?matchLang(input.value,item,type):cat==='code'?matchCode(input.value,item):matchName(input.value,answer,(cat==='geo'?COUNTRIES:Object.values(BRANDS).flat()).map(x=>x.n));
+        input.classList.add(ok?'good':'bad');input.blur();settle(ok)};
+      form.append(input,send,skip);box.append(form);
+    }else{
+      controls=options.map(o=>button('opt',o,function(){
+        controls.forEach(b=>{if(b.dataset.v===answer){b.classList.add('good');b.textContent='✓ '+answer}});
+        if(o!==answer){this.classList.add('bad');this.textContent='✗ '+o}
+        settle(o===answer);
+      }));
+      controls.forEach((b,i)=>b.dataset.v=options[i]);box.append(...controls);
+    }
+    const label=(mode==='inf'?'∞ ':'')+CATS[cat].types[type]+(cat==='lang'?' · '+LEVELS[settings.level]:'');
+    show(hud,el('span','tag',label),el('p','q',title),stage,box,fb);
+    for(const e of stage.querySelectorAll('pre'))e.tabIndex=0;
+  }
+  function end(){
+    if(!S.total)return menu(cat);
+    const d=el('div','stage');d.append(el('div','big',S.points+' pts'),el('p',null,`${S.good} bonne${S.good>1?'s':''} réponse${S.good>1?'s':''} sur ${S.total}`),el('p','soft',`Meilleure série dans ce mode : ${records[recordKey(cat,mode)]||0}`));
+    show(el('h2',null,'Partie terminée'),d,button('next','Rejouer',()=>play(cat,mode)),button('back','← '+CATS[cat].name,()=>menu(cat)));
+  }
+  ask();
+}
+dbReady.then(home);
+</script>
