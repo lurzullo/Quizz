@@ -1,5 +1,13 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><style>:root{padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}body{margin:0}[hidden]{display:none!important}</style></head><body>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#4a3fb5">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Quizz Arena">
+<link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>:root{padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light dark}body{margin:0}[hidden]{display:none!important}</style>
+</head><body>
 <title>Quizz Arena</title>
 <meta name="claude:search" content="Jeu de quiz mobile en français : géographie (formes de pays, drapeaux, capitales), marques à deviner avec des indices, et programmation (Python, Java, C, Bash). Entraînement par type ou mode infini mélangé.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -356,4 +364,5 @@ function play(cat,mode){
 dbReady.then(home);
 </script>
 
+<script>if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body></html>

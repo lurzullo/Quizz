@@ -1,0 +1,22 @@
+QUIZZ ARENA - INSTALLATION SUR TELEPHONE
+
+1) Mettre le dossier en ligne (gratuit, 2 minutes) avec Netlify :
+   - Va sur app.netlify.com/drop (crée un compte gratuit si demandé).
+   - Glisse-dépose le dossier "quizz-arena" (le dossier lui-même, pas le .zip).
+   - Netlify te donne une adresse en https, par exemple https://xxxx.netlify.app
+
+   Alternative GitHub Pages : crée un dépôt, envoie-y le contenu du dossier,
+   puis Settings > Pages > Deploy from a branch.
+
+2) Sur le téléphone (Android, Chrome) :
+   - Ouvre l'adresse dans Chrome.
+   - Menu (3 points) > "Installer l'application" ou "Ajouter à l'écran d'accueil".
+   - L'icone "Quizz Arena" apparait avec tes autres applis.
+
+   Sur iPhone : ouvre l'adresse dans Safari > bouton Partager > "Sur l'écran d'accueil".
+
+3) Après la première ouverture, l'appli marche sans connexion.
+   Tes records et tes images de marques sont gardés sur le téléphone, par adresse :
+   garde toujours la même adresse, et ne vide pas les données de Chrome pour ce site.
+
+Pour mettre à jour : remplace les fichiers en ligne ; l'appli se met à jour à l'ouverture suivante avec connexion.
