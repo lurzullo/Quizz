@@ -15,7 +15,15 @@ QUIZZ ARENA - INSTALLATION SUR TELEPHONE
 
    Sur iPhone : ouvre l'adresse dans Safari > bouton Partager > "Sur l'écran d'accueil".
 
-3) Après la première ouverture, l'appli marche sans connexion.
+3) AJOUTER TES LOGOS DE MARQUES (facultatif)
+   - Mets tes images dans le dossier "logos" du site, à côté de index.html.
+   - Chaque fichier porte le nom indiqué dans logos/LISTE.txt (par exemple apple.png
+     ou louis-vuitton.jpg). Formats acceptés : png, jpg, jpeg, webp, svg.
+   - Remets le dossier complet en ligne (Netlify : glisse-dépose à nouveau le dossier
+     quizz-arena sur ton site, onglet Deploys).
+   - Une marque sans fichier garde ses indices écrits. Rien d'autre à modifier.
+
+4) Après la première ouverture, l'appli marche sans connexion.
    Tes records et tes images de marques sont gardés sur le téléphone, par adresse :
    garde toujours la même adresse, et ne vide pas les données de Chrome pour ce site.
 

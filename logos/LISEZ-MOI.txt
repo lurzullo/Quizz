@@ -1,0 +1,2 @@
+Dépose ici tes images de marques, nommées comme dans LISTE.txt.
+Le jeu les affiche automatiquement. Une marque sans image garde ses indices écrits.

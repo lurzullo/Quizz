@@ -1,0 +1,82 @@
+NOMS DES FICHIERS A DEPOSER DANS CE DOSSIER
+(png, jpg, jpeg, webp ou svg ; en minuscules, sans accents)
+
+Marques tech
+  Apple                -> apple.png
+  Microsoft            -> microsoft.png
+  Google               -> google.png
+  Samsung              -> samsung.png
+  Sony                 -> sony.png
+  Nintendo             -> nintendo.png
+  Intel                -> intel.png
+  Nvidia               -> nvidia.png
+  AMD                  -> amd.png
+  IBM                  -> ibm.png
+  Huawei               -> huawei.png
+  Xiaomi               -> xiaomi.png
+  Dell                 -> dell.png
+  Lenovo               -> lenovo.png
+  Logitech             -> logitech.png
+  Canon                -> canon.png
+  Spotify              -> spotify.png
+  Netflix              -> netflix.png
+
+Marques de voitures
+  Toyota               -> toyota.png
+  Volkswagen           -> volkswagen.png
+  Renault              -> renault.png
+  Peugeot              -> peugeot.png
+  Citroën              -> citroen.png
+  Ferrari              -> ferrari.png
+  Lamborghini          -> lamborghini.png
+  Porsche              -> porsche.png
+  BMW                  -> bmw.png
+  Mercedes-Benz        -> mercedes-benz.png
+  Audi                 -> audi.png
+  Ford                 -> ford.png
+  Tesla                -> tesla.png
+  Fiat                 -> fiat.png
+  Volvo                -> volvo.png
+  Hyundai              -> hyundai.png
+  Nissan               -> nissan.png
+  Mazda                -> mazda.png
+
+Marques de mode
+  Chanel               -> chanel.png
+  Louis Vuitton        -> louis-vuitton.png
+  Dior                 -> dior.png
+  Gucci                -> gucci.png
+  Prada                -> prada.png
+  Hermès               -> hermes.png
+  Yves Saint Laurent   -> yves-saint-laurent.png
+  Nike                 -> nike.png
+  Adidas               -> adidas.png
+  Puma                 -> puma.png
+  Lacoste              -> lacoste.png
+  Zara                 -> zara.png
+  H&M                  -> h-m.png
+  Levi’s               -> levi-s.png
+  Uniqlo               -> uniqlo.png
+  Ralph Lauren         -> ralph-lauren.png
+  Converse             -> converse.png
+  Balenciaga           -> balenciaga.png
+
+Autres marques
+  Coca-Cola            -> coca-cola.png
+  McDonald’s           -> mcdonald-s.png
+  Ikea                 -> ikea.png
+  Lego                 -> lego.png
+  Nestlé               -> nestle.png
+  Ferrero              -> ferrero.png
+  Danone               -> danone.png
+  Michelin             -> michelin.png
+  Decathlon            -> decathlon.png
+  Red Bull             -> red-bull.png
+  Starbucks            -> starbucks.png
+  Disney               -> disney.png
+  Rolex                -> rolex.png
+  L’Oréal              -> l-oreal.png
+  Bic                  -> bic.png
+  Haribo               -> haribo.png
+  Heineken             -> heineken.png
+  LU                   -> lu.png
